@@ -100,7 +100,7 @@ Run cmds in Rune for the complete built-in reference. Common commands include:
 | autobuff, autofrenzy, autostance, stance | Control maintenance and physical policies. |
 | ar, rescue | Configure rescue behavior. |
 | preachup, prayer | Run or configure class-aware spell-up behavior. |
-
+| pantheon, kinetic, highmagick, stratum | Configure class-specific spell and enhancer choices. |
 | dancepattern, nextdance, dancecheck | Control Bladedancer rotations. |
 | chatwindow on/off, /affects [1-3] | Enable the optional chat pane or show affect status. |
 | vago, /vago status/queue/refresh/version | Inspect package and GMCP state. |
