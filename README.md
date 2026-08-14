@@ -2,7 +2,7 @@
 
 **Lightweight, fast, Rune-native AVATAR package built especially for MDAY.**
 
-VagoRunePack brings familiar Artemis/Vago-style commands to [Rune](https://runemud.com) without Mudlet globals, polling-heavy loops, or a large GUI. Each character can run in its own Rune process while sharing one modular package and one lag-aware action scheduler.
+VagoRunePack helps you play AVATAR MUD in [Rune](https://runemud.com) with familiar VagoPack commands, responsive character support, and a clean interface. Run each character in its own Rune process while sharing the same package across your roster.
 
 Already using Mudlet? Use [VagoPack](https://github.com/raretypeoffox/vagonuth-package) instead.
 
@@ -16,27 +16,23 @@ Already using Mudlet? Use [VagoPack](https://github.com/raretypeoffox/vagonuth-p
 
 *The optional filterable chat pane*
 
-## What is included
+## Features
 
-- Normalized GMCP state for character, vitals, room, group, affects, and transient inventory data.
-- One lag-aware action queue with priorities, deduplication, cooldowns, sequential steps, and a single command in flight.
-- Lazy-loaded policies for 27 AVATAR classes plus class- and race-aware combat, healing, rescue, buffs, stances, QI, and Bladedancer behavior.
-- Authenticated group-leader requests: the speaker must match the current GMCP leader and the command must be allowlisted.
-- Artemis-style PreachUp, targeting, surge, recovery, sequential fletching, and default-on allegiance/junk hygiene.
-- A compact status bar, /affects panel, and opt-in chat pane.
-- Reload-safe named Rune registrations and event-driven decisions. The five-second housekeeping task is the only repeating timer.
-- Isolated per-character profiles and PowerShell helpers designed for MDAY follower fleets.
+- Support for 27 AVATAR classes, with class- and race-aware combat, healing, rescue, buffs, stances, QI, and Bladedancer dances.
+- Command handling that accounts for game lag
+- Familiar controls including autokill, killstyle, autocast, autotarget, autoskill and autoheal
+- Group-leader commands to control your groupmates
+- A compact status bar and `/affects` panel, plus an optional searchable chat pane.
+- Separate profiles for every character, with PowerShell helpers that make MDAY follower groups easier to launch and manage.
+- Reliable `/reload` support, so reloading the package does not duplicate triggers or callbacks.
 
-See [PORTING.md](PORTING.md) for the exact parity matrix and [GAMELOOP.md](GAMELOOP.md) for behavioral and architectural decisions.
 
 ## Requirements
 
 - [Rune](https://runemud.com), targeting version **0.8.0**. Follow the official [Rune installation guide](https://runemud.com/getting-started/installation/).
 - An AVATAR MUD character with GMCP enabled.
-- Windows PowerShell or PowerShell 7 for the included profile helpers. The package itself is Lua and runs inside Rune.
+- Windows PowerShell or PowerShell 7 for the included profile helpers. The package itself is Lua and runs inside Rune (i.e. compatible with Mac and Linux).
 - Lua 5.4 or a compatible Lua interpreter only if you want to run the standalone tests.
-
-VagoRunePack is not a Mudlet package and does not require Mudlet.
 
 ## Installation
 
@@ -73,7 +69,6 @@ Edit profiles/&lt;character&gt;/profile.lua. The generated file contains safe ex
       ui = { chat = false },
     }
 
-mday.timezone_difference is the number of hours subtracted from local time to obtain the AVATAR server date. Automated x/flash group requests run only on the sixth server day. Custom multi-step behavior must be an array of separate commands; semicolon command stacks are rejected.
 
 For fleet setup, password handling, and leader-command safety, see [docs/MDAY.md](docs/MDAY.md).
 
@@ -105,30 +100,17 @@ Run cmds in Rune for the complete built-in reference. Common commands include:
 | autobuff, autofrenzy, autostance, stance | Control maintenance and physical policies. |
 | ar, rescue | Configure rescue behavior. |
 | preachup, prayer | Run or configure class-aware spell-up behavior. |
-| dropjunk, autojunk, autoalleg, allegbag | Manage explicit loot hygiene. Unknown items are not dropped. |
-| autofletch ..., autofletch stop | Run or stop sequential ammunition crafting. |
+
 | dancepattern, nextdance, dancecheck | Control Bladedancer rotations. |
 | chatwindow on/off, /affects [1-3] | Enable the optional chat pane or show affect status. |
 | vago, /vago status/queue/refresh/version | Inspect package and GMCP state. |
-| recovery status/cancel/retry, vtrace on/off | Diagnose guarded recovery and scheduler actions. |
+
 
 Preference-changing aliases save through Rune's durable store and are tagged to the active character identity.
 
-## Known beta limitations
-
-- Live Rune/AVATAR validation remains outstanding for several text triggers, exact affect names, GMCP timing, UI sizing/colors, reconnect behavior, and class-specific feedback.
-- The guarded Hero cloud recovery route is included; no blind or unguarded Lord route is shipped.
-- Mapping, full inventory databases/reports, cross-process IPC, rich Mudlet-style GUI, run statistics, and cosmetic triggers are intentionally deferred or omitted.
-- Class/race behavior is broad but should be supervised until its row is live-validated in [PORTING.md](PORTING.md).
-- Rune process/CPU/network benchmarking for large fleets remains pending.
 
 ## Testing and contributing
 
-Run the standalone suite from the repository root:
-
-    lua tests/run.lua
-
-When Rune is available, use /test &lt;line&gt; for trigger captures and /reload to confirm registrations do not stack. GameLoop and class-policy changes should also follow [GAMELOOP.md](GAMELOOP.md).
 
 Please report bugs and include sanitized reproduction details through [GitHub Issues](https://github.com/raretypeoffox/VagoRunePack/issues). Never attach passwords, real profiles, Rune stores, or logs containing credentials.
 
