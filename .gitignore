@@ -1,0 +1,59 @@
+# Character profiles and credentials
+profiles/*
+!profiles/_template/
+!profiles/_template/init.lua
+!profiles/_template/profile.lua
+profiles/password.txt
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+credentials.json
+credentials.*
+secrets.*
+
+# Rune runtime state, sessions, and logs
+store.json
+store.json.*
+*.sqlite
+*.sqlite3
+*.db
+logs/
+**/logs/
+*.log
+*.log.*
+
+# Local Codex/agent configuration
+.codex/
+.agents/
+/AGENTS.md
+/MDAY_INSTRUCTIONS.md
+/PLAN_MDAY.md
+/PLAN_ARTEMIS_TRIGGER_PORT.md
+/UNDOCUMENTED_CMDS.md
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test, coverage, and temporary output
+coverage/
+.coverage
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+*.rej
+.VSCodeCounter/
