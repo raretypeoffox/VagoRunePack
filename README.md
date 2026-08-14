@@ -1,8 +1,6 @@
 # VagoRunePack
 
-> **Early beta — use with care.** VagoRunePack has extensive standalone test coverage, but many triggers, GMCP payloads, class policies, and UI details still need live validation in Rune and AVATAR. Start with a non-critical follower and keep automation supervised.
-
-**Lightweight, fast, Rune-native AVATAR automation—especially for isolated MDAY followers.**
+**Lightweight, fast, Rune-native AVATAR package built especially for MDAY.**
 
 VagoRunePack brings familiar Artemis/Vago-style commands to [Rune](https://runemud.com) without Mudlet globals, polling-heavy loops, or a large GUI. Each character can run in its own Rune process while sharing one modular package and one lag-aware action scheduler.
 
@@ -12,11 +10,11 @@ Already using Mudlet? Use [VagoPack](https://github.com/raretypeoffox/vagonuth-p
 
 ![VagoRunePack command overview](docs/images/VagoRunePack-AllTheCmdsYouKnowAndLove.png)
 
-*Familiar automation commands and compact diagnostics in Rune.*
+*Familiar commands and compact diagnostics in Rune.*
 
 ![VagoRunePack chat dropdown window](docs/images/VagoRunePack-ChatDropDownWindow.png)
 
-*The optional filterable chat pane; disabled followers do no chat-specific processing.*
+*The optional filterable chat pane*
 
 ## What is included
 
@@ -26,7 +24,7 @@ Already using Mudlet? Use [VagoPack](https://github.com/raretypeoffox/vagonuth-p
 - Authenticated group-leader requests: the speaker must match the current GMCP leader and the command must be allowlisted.
 - Artemis-style PreachUp, targeting, surge, recovery, sequential fletching, and default-on allegiance/junk hygiene.
 - A compact status bar, /affects panel, and opt-in chat pane.
-- Reload-safe named Rune registrations and event-driven decisions. The five-second housekeeping task is the only repeating automation timer.
+- Reload-safe named Rune registrations and event-driven decisions. The five-second housekeeping task is the only repeating timer.
 - Isolated per-character profiles and PowerShell helpers designed for MDAY follower fleets.
 
 See [PORTING.md](PORTING.md) for the exact parity matrix and [GAMELOOP.md](GAMELOOP.md) for behavioral and architectural decisions.
@@ -85,7 +83,7 @@ Start named followers in separate Rune processes:
 
     .\tools\Start-Mday.ps1 -Name Tank,Healer,Caster
 
-With no -Name, the script starts every real directory under profiles/. Ordinary automation is suppressed while disconnected, dead, sleeping, resting, recovering, or in a configured safe room.
+With no -Name, the script starts every real directory under profiles/.
 
 ## Updating
 
@@ -101,7 +99,7 @@ Run cmds in Rune for the complete built-in reference. Common commands include:
 
 | Command | Purpose |
 |---|---|
-| autocast, autoskill, autoheal | Configure core combat and healing automation. |
+| autocast, autoskill, autoheal | Configure core combat and healing. |
 | autokill, killstyle, autotarget, aoe | Control engagement and spell targeting. |
 | autosurge, 1–5, s1–s5 | Configure or manually set surge. |
 | autobuff, autofrenzy, autostance, stance | Control maintenance and physical policies. |
